@@ -1,0 +1,32 @@
+### 🚀 Start here
+
+**[🏠 Home](Home)**
+[Problem Domain](Problem-Domain)
+[Getting Started](Getting-Started)
+
+### 📖 Guides
+
+[Template Syntax](Template-Syntax)
+[SSI Guide](SSI-Guide)
+[I18n Guide](I18n-Guide)
+[WordPress Integration](WordPress-Integration)
+[CLI](CLI)
+
+### 📑 Reference
+
+[Configuration](Configuration-Reference)
+[API Cheatsheet](API-Reference)
+[Diagnostics & Troubleshooting](Diagnostics-and-Troubleshooting)
+
+### ⚙️ Internals
+
+[Architecture](Architecture)
+[Security Model](Security)
+[Testing & CI](Testing-and-CI)
+
+### 🧭 Project
+
+**[🗺️ ROADMAP](ROADMAP)**
+[Migration 3.x → 4.0](Migration-3.x-to-4.0)
+[Contributing](Contributing)
+[Repository ↗](https://github.com/paulmann/HTML.PHP)
