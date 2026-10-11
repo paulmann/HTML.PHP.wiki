@@ -43,6 +43,8 @@ $engine->events()->on('htmlphp.error', function (string $code, string $msg, arra
 | `ssi-expr-error` | unparseable `#if` expr, over-long, `-A/-U` used | fix expression; it evaluated **false** |
 | `ssi-unknown-directive` | `<!--#frobnicate-->` left verbatim | typo? register a custom directive |
 | `filter-unknown` | `%{x\|uppr}` | typo; `lint` catches it pre-deploy |
+| `expr-invalid` *(v5)* | malformed inline `%{= …}` (also over-long / too deep) | the tag stayed **visible** in the output — fix the expression; `lint` finds it pre-deploy |
+| `expr-disabled` *(v5)* | `%{= …}` met `syntax.expressions: false` | intended when the gate is closed; nothing was evaluated |
 | `regex-failed` | PCRE error on hostile input | patterns are hardened; inspect the logged pattern |
 | `catalog-parse` | unreadable/malformed PO/MO/JSON catalogue | validate the file; loader returned null |
 | `cache-io` | cache dir unwritable / driver unavailable | permissions; fallback was applied |
@@ -53,7 +55,8 @@ $engine->events()->on('htmlphp.error', function (string $code, string $msg, arra
 ## Lint issue codes
 
 `unknown-tag` · `unclosed-tag` · `unbalanced-tag` · `orphan-mid` ·
-`unknown-filter` · `filter-disabled` · `bad-expression` ·
+`unknown-filter` · `filter-disabled` · `filter-arg-not-numeric` *(warning,
+v5)* · `bad-expression` · `expressions-disabled` *(v5)* ·
 `unresolved-include` · `unresolved-extends` · `missing-reference` ·
 `loop-range-too-large` · `loop-signal-outside-loop` ·
 `trans-count-without-plural` · `trans-plural-without-count` ·

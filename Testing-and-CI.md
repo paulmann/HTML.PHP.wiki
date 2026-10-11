@@ -1,6 +1,6 @@
 # Testing & CI
 
-The suite is the contract: **330 tests / 968 assertions** run against every
+The suite is the contract: **386 tests / 1286 assertions** run against every
 combination of PHP version and artifact, and several tests *are* the
 architecture documentation (no-eval/no-globals scan, engine independence,
 security containment).
@@ -33,13 +33,13 @@ locally) — 14 CI jobs. The suite is extension-independent by design
 
 | | src | php83 bundle | php85 bundle |
 |---|---|---|---|
-| PHP 8.3 | ✅ 330 | ✅ 328 (+2 skip) | — (parse error by design) |
-| PHP 8.4 | ✅ 330 | ✅ 328 (+2 skip) | — |
-| PHP 8.5 | ✅ 330 | ✅ 328 (+2 skip) | ✅ 328 (+2 skip) |
+| PHP 8.3 | ✅ 386 | ✅ 384 (+2 skip) | — (parse error by design) |
+| PHP 8.4 | ✅ 386 | ✅ 384 (+2 skip) | — |
+| PHP 8.5 | ✅ 386 | ✅ 384 (+2 skip) | ✅ 384 (+2 skip) |
 
 Identical numbers with intl on and off.
 
-### What's covered (14 case files)
+### What's covered (15 case files)
 
 `01` config/container/scope/request · `02` support/io/pathguard ·
 `03` escaper/cleaner · `04` cache/log/events · `05` SSI core ·
@@ -47,7 +47,9 @@ Identical numbers with intl on and off.
 `09` i18n (incl. **binary MO built in-test**) · `10` render API/cache/stats ·
 `11` linter · `12` WordPress (bridge/adapters/toolkit/CLI/admin/plugin files
 against a 60-function WP stub set) · `13` security (containment, budgets,
-**token-level no-eval/no-globals scan**, strict-types scan) · `14` CLI
+**token-level no-eval/no-globals scan**, strict-types scan) · `14` CLI ·
+`15` **v5 expressions & math** (inline `%{= …}`, index/`get()` containment,
+INF/NAN guards, AST-memo bound, infinite-generator budgets, linter codes)
 (subprocess exit codes).
 
 Determinism: UTC pinned, `FrozenClock` injection, fixture tree under

@@ -1,7 +1,7 @@
 # 🗺️ ROADMAP
 
 > [!NOTE]
-> Living document — last reviewed **2026-10-11** against v4.0.0.
+> Living document — last reviewed **2026-10-12** against v5.0.0.
 > Priorities follow the project's constitution: *zero dependencies, templates
 > are data, explicit state, two editions, boring operations.* Anything that
 > breaks one of those needs an RFC, not a PR.
@@ -26,16 +26,25 @@ dependency, a daemon, or a global.
 timeline
     title Release train
     4.0 (done) : Clean-break rewrite : Config+DI, parser, linter, i18n tooling, WP layer
-    4.1 (Q4 2026) : PHP 8.6 ready : CI matrix +8.6, edition policy, editor DX
-    4.2 (Q1 2027) : Performance & adapters : AST cache tier, Redis/Memcached, streaming render
-    4.3 (Q2 2027) : i18n depth : ICU-subset, XLIFF, in-context mode
-    4.x : WordPress depth : Gutenberg block, FSE, network admin
-    5.0 (2028?) : Contextual auto-escape, macros, sandbox policy : (breaking, RFC-gated)
+    5.0 (done) : Expressions everywhere : inline %{= …}, nested/dynamic keys, math filters, evaluator hardening
+    5.1 (Q4 2026) : PHP 8.6 ready : CI matrix +8.6, edition policy, editor DX
+    5.2 (Q1 2027) : Performance & adapters : AST cache tier, Redis/Memcached, streaming render
+    5.3 (Q2 2027) : i18n depth : ICU-subset, XLIFF, in-context mode
+    5.x : WordPress depth : Gutenberg block, FSE, network admin
+    6.0 (2028?) : Contextual auto-escape, macros, sandbox policy : (breaking, RFC-gated)
 ```
+
+> **5.0 shipped 2026-10-12** as an *additive* major: inline expressions in
+> substitutions, nested/dynamic variable access, math filters and a
+> hardening pass over the evaluator (bounded AST memo, iteration budgets,
+> dynamic-key containment). The RFC-gated breaking candidates below
+> (contextual escaping, macros) move to the 6.0 train — nothing in 5.0
+> pre-commits either way. → [Migration 4.x → 5.0](Migration-4.x-to-5.0) ·
+> [Expressions & Math](Expressions-And-Math)
 
 ---
 
-## 🔜 Now — 4.1 / 4.2
+## 🔜 Now — 5.1 / 5.2
 
 ### Platform currency
 
@@ -103,7 +112,7 @@ timeline
   SSI-heavy documents and CLI exports without holding the whole string.
   Output cache disabled in streaming mode (documented).
 
-## 🔭 Next — 4.3+
+## 🔭 Next — 5.3+
 
 ### i18n depth
 
@@ -168,13 +177,46 @@ timeline
 - [ ] 🟢 **`security.txt` + private reporting via GitHub** — formalize the
   disclosure path already documented in SECURITY.md.
 
-## 🌅 Later — 5.0 candidates (breaking, RFC-gated)
+## ✅ Shipped in 5.0 (2026-10-12)
+
+- [x] 🟢 **Inline expressions in substitutions** — `%{= done / total * 100 | round:1 }`,
+  gated by `syntax.expressions`, reusing the existing sandboxed evaluator
+  (no new trust surface). Quote/bracket-aware payload splitting; fail-visible
+  errors; linter coverage. → [Expressions & Math](Expressions-And-Math)
+- [x] 🟢 **Nested & dynamic variable access** — `rows[0].name`,
+  `prices[currency]`, `hash['x-1 y']`, UTF-8 string offsets, and `get(name)`
+  indirection with a strict path grammar. Dynamic keys can never reach a
+  plain object's properties or methods.
+- [x] 🟢 **Math surface** — filters `add sub mul mod pow sqrt pct sum avg clamp`
+  (57 built-ins) and functions `pow sqrt sum avg clamp get` (23 whitelisted).
+- [x] 🟢 **Evaluator hardening** — AST memo is a 4 096-entry FIFO (was
+  unbounded), 100 000-item budget on every host-iterable walk (infinite
+  generators used to hang `count`/`in`), `matches` through `Support\Pcre`,
+  `INF`/`NAN`-free arithmetic, index chains bounded by the depth guard.
+- [x] 🟢 **Expression-level `a..b` ranges fixed** — the lexer emitted a token
+  type the parser never tested, so the documented range grammar was
+  unreachable outside `@Loop`. Now parsed, capped and indexable.
+- [x] 🟢 **Linter & diagnostics** — `bad-expression` for `%{= …}`,
+  `expressions-disabled`, and a `filter-arg-not-numeric` warning for the
+  "filter arguments are literals" trap; new codes `expr-invalid`,
+  `expr-disabled`.
+- [x] 🟢 **Release tooling** — `tools/build.php` reads the version from
+  `src/Version.php` instead of hardcoding it in two places.
+
+*Partially advanced:* the **sandbox policy object** below now has its first
+concrete switch (`syntax.expressions`); the trust-level value object that
+bundles it with `allow_raw_filter` / `exec_mode` / include roots is still
+open.
+
+## 🌅 Later — 6.0 candidates (breaking, RFC-gated)
 
 - [ ] 🔴 **Contextual auto-escaping** — lexer detects attribute/JS/URL/CSS
   positions and picks the escaper per context (Twig-class behaviour). Big
   correctness win; big parser change; only with a deprecation runway
-  (`syntax.escaping: flat|contextual`).
-- [ ] 🔴 **Macros + typed template contracts** (if the 4.x `@Macro` RFC
+  (`syntax.escaping: flat|contextual`). v5's inline expressions make this
+  more valuable, not less: a computed value in `href="%{= url }"` still
+  gets the flat HTML escaper.
+- [ ] 🔴 **Macros + typed template contracts** (if the 5.x `@Macro` RFC
   proves demand): declared input schemas per template, lint-checked at call
   sites — "props for HTML templates".
 - [ ] 🟡 **Drop the 8.3 edition?** — *default: NO.* The portable edition is
@@ -182,7 +224,8 @@ timeline
   security support (Dec 2030).
 - [ ] 🟡 **`Template\Node` public stability promise** — freeze the node tree
   as public API (it's internal today) to let third parties write renderers,
-  formatters, and a future HTML-minifier pass.
+  formatters, and a future HTML-minifier pass. (`Scope::step`/`Scope::index`
+  became public in 5.0 — the first deliberate step in that direction.)
 
 ## 🧪 Considered & declined (with reasons)
 
@@ -199,8 +242,9 @@ timeline
 ## Support & versioning policy
 
 - **Semver**, with one honest caveat: 4.0 broke everything on purpose and
-  said so in a migration guide; future majors will too, with ≥ 1 minor of
-  deprecation runway.
+  said so in a migration guide. **5.0 did not** — it is an additive major
+  (the bump marks the language addition, and there are no deprecations);
+  future breaking majors ship with ≥ 1 minor of deprecation runway.
 - **PHP window:** each minor supports all PHP versions in *security support*
   at release time (today: 8.3 → 8.5, +8.6 from Nov 2026).
 - **Editions:** identical behaviour is a test-enforced contract

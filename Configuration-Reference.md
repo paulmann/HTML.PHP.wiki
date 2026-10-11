@@ -43,7 +43,8 @@ $engine->config()->toArray();                 // round-trips through fromArray
 | `missing_placeholder_format` | string | `[missing:%s]` | |
 | `single_braces` | bool | `false` | `{NAME}` form (CSS/JS clash risk) |
 | `allow_raw_filter` | bool | `true` | **set `false` for user-editable templates** |
-| `strict` | bool | `false` | unknown filters / broken conditions throw |
+| `strict` | bool | `false` | unknown filters / broken conditions & inline expressions throw |
+| `expressions` | bool | `true` | **v5**: allow inline `%{= …}` / `#{= …}`; `false` leaves such tags untouched (fail-closed, `expr-disabled` diagnostic). `@If`/`@Set` are structural and unaffected |
 
 ## `ssi`
 

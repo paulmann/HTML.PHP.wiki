@@ -27,7 +27,7 @@ $engine = Engine::create($configArrayOrObject, fn(Container $c) => …);
 | `clearCache()` | `int` | purge cache + parse memo |
 | `stats()` | `?RenderStats` | last render's profile |
 | `config() container() renderer() locator() ssi() translator() filters() events() cache() logger() diagnostics() clock() linter() escaper()` | service | lazy singletons |
-| `version()` | `string` | `"4.0.0 (8.3 edition)"` |
+| `version()` | `string` | `"5.0.0 (8.3 edition)"` |
 
 ## Container & service ids
 
@@ -57,7 +57,7 @@ API: `factory(id, fn) instance(id, $obj) get has service<T>() ids reset`.
 | `Template\LintIssue` | readonly `severity code message file line context` + `format()/isError()/toArray()` |
 | `Ssi\DocumentInfo` | readonly `file root request vars` + `forString()/withVars()` |
 | `RequestContext` | readonly; `fromServer($_SERVER)` / `cli($cwd)` / `http(name)` |
-| `Scope` | `push/pop/with/get/has/set/find/all/depth` — dot paths over arrays, `ArrayAccess`, props, `get*/is*/has*` accessors; **no globals fallback** |
+| `Scope` | `push/pop/with/get/has/set/find/all/depth` — dot paths over arrays, `ArrayAccess`, props, `get*/is*/has*` accessors; **no globals fallback**. v5 statics: `Scope::step(value, path)` (dotted walk) and `Scope::index(value, key)` (one dynamic key — arrays / `ArrayAccess` / UTF-8 string offsets only, never object props) |
 
 ## Events (tag → payload)
 
@@ -115,7 +115,9 @@ HtmlPhpException  (readonly context map, withContext(), describe())
 
 | Class | Highlights |
 |---|---|
-| `Support\Str` | `stringify` (enum/Stringable-safe) · `numericValue` (intl formats) · `round/cleanRound/number/divide` · `truncate` (word-boundary, mb) · `slugify` (deterministic: built-in map first, ICU fallback for unmapped scripts) · `normalizeEntities` · `formatSize` (Apache style) · `isValidVariableName` · `sanitizeRecursive` |
+| `Support\Str` | `stringify` (enum/Stringable-safe) · `numericValue` (intl formats) · `round/cleanRound/number/divide` · **v5:** `power/sqrt` (`INF`/`NAN` → `0.0`), `accumulate` (capped sum+count, `MAX_AGGREGATE_ITEMS` = 100 000) · `truncate` (word-boundary, mb) · `slugify` (deterministic: built-in map first, ICU fallback for unmapped scripts) · `normalizeEntities` · `formatSize` (Apache style) · `isValidVariableName` · `sanitizeRecursive` |
+| `Template\Expression` | closed interpreter behind `@If`/`@Set`/loop ranges/`@Trans count` and v5 inline `%{= …}`: `evaluate/validate/truthy/reset`, `FUNCTIONS` whitelist (23). Budgets: length, depth 32, AST memo 4 096 FIFO, iterable walks 100 000 |
+| `Template\Substitution` | public statics for host tooling: `splitFilters` · **v5:** `splitExpressionPayload` (quote/bracket-aware) · `splitArguments` · `parseSegments` |
 | `Support\Pcre` | throwing wrappers (`replace/replaceCallback/split`), degrading `match/matchAll`, `replaceUnicode`, `isValid` |
 | `Io\Files` / `AtomicWriter` / `PathGuard` | capped slurp · temp+verify+rename writes · realpath containment + extension deny-lists |
 | `Html\Escaper` | `html attr url json js css byStrategy sanitizeArray`; subclassable/replaceable |

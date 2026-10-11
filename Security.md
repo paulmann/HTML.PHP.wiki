@@ -18,7 +18,9 @@ containment.
 | LFI / source disclosure | realpath containment, **extension deny-list**, dotfile ban, absolute-path ban in template data | `13_security` |
 | Symlink escape | `realpath()` resolves links *before* containment | `13_security` (symlink case) |
 | RCE via `#exec` | deny default · allow-lists · no shell (`proc_open` argv) · timeout/output caps · delegate hook | `06_ssi_if_exec` |
-| RCE via expressions | whitelisted functions, closed grammars, **no `eval` anywhere** | architecture test |
+| RCE via expressions | whitelisted functions, closed grammars, **no `eval` anywhere**; inline `%{= …}` reuses the same evaluator and can be gated off | architecture test |
+| Property/method access via data-controlled keys | dynamic `[]` and `get()` never touch plain objects; `get()` resolves in the scope stack only | `15_expressions_math` |
+| DoS via unbounded memos / infinite iterables | AST memo is a 4 096-entry FIFO; every host-iterable walk stops at 100 000 items | memory-delta + generator tests |
 | RCE via PO headers | dedicated safe plural evaluator, length cap, fail-safe form 0 | `09_i18n` (malicious header case) |
 | SSRF via `-A`/`-U` file tests | refused by design (false + diagnostic) | `06_ssi_if_exec` |
 | DoS | byte/depth/row/tag/length budgets on every recursion; PCRE backtrack failures throw instead of spinning | budgets test group |
@@ -79,8 +81,47 @@ power, testable PHP, zero shell.
 Two closed interpreters (SSI string-semantics, template PHP-like): tokenizer
 + precedence parser over whitelisted grammars and functions, length caps,
 depth caps, memoized ASTs. `matches` accepts **string-literal patterns
-only**. Division/modulo by zero yield `0` (no fatals). Plural-form headers
-get their own evaluator that fails safe to form `0`.
+only** and routes through `Support\Pcre`, so a backtrack-limit hit is a clean
+no-match. Division/modulo by zero yield `0` (no fatals); v5 extends the same
+degradation to `INF`/`NAN` (`pow`, `sqrt`, overflowing products). Plural-form
+headers get their own evaluator that fails safe to form `0`.
+
+### v5: inline expressions (`%{= …}`)
+
+v5 exposes the *same* evaluator inside substitution tags, which adds no new
+trust surface — everything computable inline was already computable via
+`<!--@Set v="…"-->%{v}`. The defences:
+
+- **Explicit opt-in syntax.** The `=` prefix is mandatory; a bare payload
+  stays a name lookup, so no existing template can be reinterpreted and
+  CSS/JS braces stay inert.
+- **Same sandbox, same output pipeline.** No `eval`, no dynamic calls, no
+  writes, no I/O; results pass the unchanged filter + auto-escape chain.
+- **Kill switch.** `syntax.expressions: false` refuses evaluation entirely —
+  fail-closed, tag kept visible, `expr-disabled` diagnostic.
+- **Fail-visible errors.** Lenient mode keeps a malformed tag in the output
+  and records `expr-invalid`; strict mode throws. Neither half-renders.
+- **Quote/bracket-aware payload splitting** — a `|` inside a string literal
+  or a bracket group cannot smuggle a filter boundary.
+
+### v5: nested access (`[…]`, `.prop`, `get()`)
+
+Dynamic keys make lookups data-driven, so the accessor layer is hardened
+(`Scope::index()`, `Scope::step()`, `Expression::parsePath()`):
+
+- **No objects via dynamic key.** `[]` works on arrays, `ArrayAccess` and
+  UTF-8 string offsets only. A public property or zero-arg method of a plain
+  object stays reachable exclusively through author-written dotted paths, so
+  request data can never become a property or method name
+  (`obj[key]` with `key = 'token'` is a miss — test-enforced).
+- **Key hygiene.** `int`/`string` only; ≤ 256 chars; null bytes rejected;
+  arrays/objects/`null` as keys are misses; every miss is `null`, never a
+  warning or fatal.
+- **`get()` parses, it does not evaluate.** Its path argument must match a
+  strict grammar (dotted word runs + integer or quoted bracket keys) and
+  resolves **only** in the scope stack — no globals, constants, `$_*`,
+  environment or filesystem fallback exists. `_SERVER`, `../../etc/passwd`,
+  `a[`, `a..b` and overlong paths all degrade to the caller's default.
 
 ## 5. Resource budgets
 
@@ -92,6 +133,11 @@ get their own evaluator that fails safe to form `0`.
 | loop rows / depth | 10 000 / 32 | truncate / skip + diagnostic |
 | partial+layout nesting | 64 (+ chain ≤ 8) | skip / exception |
 | expression length | 4 096 | error path (false / exception) |
+| expression nesting depth | 32 | syntax error (bounds index chains too) |
+| expression AST memo *(v5)* | 4 096 entries | FIFO eviction (bounded memory) |
+| iterable walk *(v5)* | 100 000 items | `count/sum/avg/in` stop at the budget |
+| dynamic key / `get()` path *(v5)* | 256 / 128 chars | miss → `null` / default |
+| loop range span | 100 000 | syntax error |
 | exec time / output | 5 s / 64 KiB | terminate / truncate + diagnostic |
 | diagnostics entries | 100 | silently capped (bounded memory) |
 

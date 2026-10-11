@@ -1,6 +1,6 @@
 # Architecture
 
-How v4 is put together, why it's shaped this way, and what keeps it honest.
+How HTML.PHP is put together, why it's shaped this way, and what keeps it honest.
 
 > [!NOTE]
 > Canonical spec: [`docs/ARCHITECTURE.md`](https://github.com/paulmann/HTML.PHP/blob/main/docs/ARCHITECTURE.md).
@@ -118,6 +118,15 @@ byte order; everything is a string). Template `@If` must feel like **PHP**
 (`2 > 10` is false; arrays, booleans, nulls are first-class). One evaluator
 satisfying both would break one of the two contracts, so there are two small,
 purpose-built interpreters — both `eval`-free, both length/depth-capped.
+
+The *template* evaluator, in turn, has exactly one implementation with
+several entry points: `@If`, `@Set`, loop ranges, `@Trans count` and (since
+v5) inline `%{= …}` substitutions all call `Template\Expression::evaluate()`.
+Inline math is therefore not a second language and not a second trust
+boundary — see [Expressions & Math → Security model](Expressions-And-Math#security-model).
+Accessor primitives live in `Scope` (`step()` for author-written dotted
+paths, `index()` for one dynamic key), so the "no objects via dynamic key"
+rule exists in exactly one place.
 </details>
 
 <details>
@@ -170,7 +179,7 @@ version guard.
 
 - Dependency-free runner (`tests/TestRunner.php`): groups, filters, per-test
   `$GLOBALS`/superglobal snapshot-restore, assertion origins.
-- 14 case files · **330 tests / 968 assertions** · deterministic UTC +
+- 15 case files · **386 tests / 1286 assertions** · deterministic UTC +
   frozen clocks + in-test-built binary MO fixtures + 60-function WP stub set.
 - The suite is also the **architecture guard**: no-eval/no-globals token
   scan, strict-types check, engine-independence assertions, security

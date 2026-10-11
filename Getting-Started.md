@@ -52,7 +52,7 @@ $engine = Engine::create([
 echo $engine->render('hello.html', [
     'name'  => 'World <3',
     'rows'  => [['task' => 'Read docs', 'done' => true],
-                ['task' => 'Ship v4',   'done' => false]],
+                ['task' => 'Ship v5',   'done' => false]],
 ]);
 ```
 
@@ -74,7 +74,7 @@ Rendered with the data above:
 <h1>Hello World &lt;3!</h1>
 <ul>
     <li class="done">1. Read docs</li>
-    <li >2. Ship v4</li>
+    <li >2. Ship v5</li>
 </ul>
 ```
 
@@ -91,7 +91,10 @@ Rendered with the data above:
    No globals; two engines never share state. → [Configuration](Configuration-Reference)
 2. **Substitutions escape by default.** `%{var}`, `#{var}`, `@{translation_key}`,
    filter chains `%{var|upper|truncate:20}`. Opt out per variable with `|raw`.
-   → [Template Syntax](Template-Syntax)
+   Since v5 a tag can also **compute**: `%{= done / total * 100 | round:1 }`,
+   with nested/dynamic keys (`%{= rows[i].name}`, `%{= prices[currency]}`,
+   `%{= get(fieldName)}`). → [Template Syntax](Template-Syntax) ·
+   [Expressions & Math](Expressions-And-Math)
 3. **Structure lives in HTML comments.** `@Loop`, `@If/@Elif/@Else`,
    `@Extends/@Section` layouts, `@Include` partials, `@Set`, `@Trans`.
    Unbalanced tags are hard errors — run `bin/htmlphp lint` in CI.
@@ -150,7 +153,7 @@ echo $engine->render('pages/article.html', [
 ## Verify your setup
 
 ```bash
-php bin/htmlphp version          # 4.0.0 (8.3 edition) · PHP 8.3.x
+php bin/htmlphp version          # 5.0.0 (8.3 edition) · PHP 8.3.x
 php bin/htmlphp lint templates/  # exit 0 = ship-able structure
 php bin/htmlphp render templates/pages/article.html --var=title=Hi
 php tools/bench.php 500          # throughput sanity check

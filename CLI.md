@@ -19,7 +19,7 @@ same shape `Engine::create()` takes).
 
 ```console
 $ htmlphp version
-4.0.0 (8.3 edition) · PHP 8.3.35
+5.0.0 (8.3 edition) · PHP 8.3.35
 ```
 
 ### `config:dump`
