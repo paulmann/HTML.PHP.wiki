@@ -1,5 +1,3 @@
-# HTML.PHP 🧩⚡
-
 [![Version](https://img.shields.io/badge/version-4.0.0-blue.svg)](https://github.com/paulmann/HTML.PHP/releases)
 [![PHP](https://img.shields.io/badge/php-8.3%20%7C%208.5-777bb3.svg)](https://www.php.net/supported-versions.php)
 [![Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen.svg)](https://github.com/paulmann/HTML.PHP)
