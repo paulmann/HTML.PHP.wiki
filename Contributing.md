@@ -59,7 +59,7 @@ prose — reviewers do.
 - `declare(strict_types=1);` everywhere (test-enforced), `final` by default,
   `readonly` wherever possible, enums for policies.
 - PER-CS2.0 via `.php-cs-fixer.dist.php`; alpha-sorted imports; no unused imports.
-- PHPStan level 6 clean; **baseline may shrink, never grow** without review.
+- PHPStan level 6 clean over the full `src/` tree; the baseline is **empty by policy** — fix findings in code.
 - Docblocks: `@param`/`@return` with real types (`list<string>`,
   `array<string, mixed>` — the linter-level 6 iterable rules bite otherwise).
 - Diagnostics: reuse existing codes; new codes go in
@@ -125,7 +125,7 @@ grammar, doc fixes. Each is scoped to ≤ a few hundred lines with tests.
 
 - [ ] `php8.3 tests/run.php` green · new behaviour has new assertions
 - [ ] `php tools/build.php` ran; `--check` clean (bundles committed)
-- [ ] PHPStan level 6 clean; baseline unchanged
+- [ ] PHPStan level 6 clean; `phpstan-baseline.neon` still empty
 - [ ] `docs/` (+ `wiki/` if user-facing narrative) updated in the same PR
 - [ ] No new globals/statics/superglobals/eval (the scanner will tell you)
 - [ ] CHANGELOG entry under `Unreleased`

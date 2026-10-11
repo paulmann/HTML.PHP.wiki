@@ -115,7 +115,7 @@ HtmlPhpException  (readonly context map, withContext(), describe())
 
 | Class | Highlights |
 |---|---|
-| `Support\Str` | `stringify` (enum/Stringable-safe) · `numericValue` (intl formats) · `round/cleanRound/number/divide` · `truncate` (word-boundary, mb) · `slugify` (Cyrillic map without intl) · `normalizeEntities` · `formatSize` (Apache style) · `isValidVariableName` · `sanitizeRecursive` |
+| `Support\Str` | `stringify` (enum/Stringable-safe) · `numericValue` (intl formats) · `round/cleanRound/number/divide` · `truncate` (word-boundary, mb) · `slugify` (deterministic: built-in map first, ICU fallback for unmapped scripts) · `normalizeEntities` · `formatSize` (Apache style) · `isValidVariableName` · `sanitizeRecursive` |
 | `Support\Pcre` | throwing wrappers (`replace/replaceCallback/split`), degrading `match/matchAll`, `replaceUnicode`, `isValid` |
 | `Io\Files` / `AtomicWriter` / `PathGuard` | capped slurp · temp+verify+rename writes · realpath containment + extension deny-lists |
 | `Html\Escaper` | `html attr url json js css byStrategy sanitizeArray`; subclassable/replaceable |

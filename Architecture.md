@@ -154,7 +154,7 @@ flowchart LR
     OV["src-8.5/ overlays\nVersion · Diagnostics · RenderStats · Renderer"] --> B
     B --> P83["php83/html.php\n(namespace-blocked bundle + version guard)"]
     B --> P85["php85/html.php\n(overlays swapped in)"]
-    P83 --> M{{"test matrix:\n8.3·8.4·8.5 × src·php83·php85"}}
+    P83 --> M{{"test matrix:\n8.3·8.4·8.5 × src·php83·php85\n× intl on/off = 14 CI jobs"}}
     P85 --> M
     SRC --> M
     B -. --check .-> D[CI drift gate]
@@ -170,7 +170,7 @@ version guard.
 
 - Dependency-free runner (`tests/TestRunner.php`): groups, filters, per-test
   `$GLOBALS`/superglobal snapshot-restore, assertion origins.
-- 14 case files · **329 tests / 966 assertions** · deterministic UTC +
+- 14 case files · **330 tests / 968 assertions** · deterministic UTC +
   frozen clocks + in-test-built binary MO fixtures + 60-function WP stub set.
 - The suite is also the **architecture guard**: no-eval/no-globals token
   scan, strict-types check, engine-independence assertions, security

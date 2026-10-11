@@ -1,6 +1,6 @@
 # Testing & CI
 
-The suite is the contract: **329 tests / 966 assertions** run against every
+The suite is the contract: **330 tests / 968 assertions** run against every
 combination of PHP version and artifact, and several tests *are* the
 architecture documentation (no-eval/no-globals scan, engine independence,
 security containment).
@@ -14,7 +14,10 @@ php8.3 tests/run.php --lib=php83/html.php     # against the 8.3 bundle
 php8.5 tests/run.php --lib=php85/html.php     # against the 8.5 bundle
 php8.5 tests/run.php --filter=ssi --verbose   # filtered
 php8.3 tests/run.php --list                   # inventory
-bash tools/run-matrix.sh                      # the whole matrix + rebuild
+bash tools/run-matrix.sh                      # whole matrix: 14 combos, both intl
+                                              # modes; drift-checks bundles first,
+                                              # never rewrites them (--build to opt in);
+                                              # hard error when a PHP version is missing
 ```
 
 Exit codes: `0` green · `1` failures · `2` harness error. Two tests skip in
@@ -23,11 +26,18 @@ artifact-independent.
 
 ### The matrix
 
+Every combination runs **twice**: with `ext-intl` and with it disabled
+(`mbstring, :intl` in CI, `-d disable_functions=transliterator_transliterate`
+locally) — 14 CI jobs. The suite is extension-independent by design
+(`Str::slugify` is deterministic); the two legs exist to keep it that way.
+
 | | src | php83 bundle | php85 bundle |
 |---|---|---|---|
-| PHP 8.3 | ✅ 329 | ✅ 327 | — (parse error by design) |
-| PHP 8.4 | ✅ | ✅ | — |
-| PHP 8.5 | ✅ 329 | ✅ 327 | ✅ 327 |
+| PHP 8.3 | ✅ 330 | ✅ 328 (+2 skip) | — (parse error by design) |
+| PHP 8.4 | ✅ 330 | ✅ 328 (+2 skip) | — |
+| PHP 8.5 | ✅ 330 | ✅ 328 (+2 skip) | ✅ 328 (+2 skip) |
+
+Identical numbers with intl on and off.
 
 ### What's covered (14 case files)
 
@@ -81,18 +91,26 @@ Rules of the house:
 flowchart LR
     PR[push / PR] --> T["tests job ×9\nPHP 8.3·8.4·8.5 × src·php83·php85\n(8.5 bundle excluded below 8.5)"]
     PR --> B[build bundles] --> C["build.php --check\n(drift gate)"] --> T
-    PR --> S["PHPStan level 6\n(+baseline)"]
-    PR --> F["PHP-CS-Fixer\n(dry run)"]
+    PR --> S["PHPStan level 6 — mandatory\n(empty baseline, WP layer included)"]
+    PR --> F["PHP-CS-Fixer — mandatory\n(pinned, dry run)"]
     PR --> W["wiki links\n(tools/check-wiki-links.php)"]
 ```
 
 - **Drift gate:** bundles are rebuilt in CI and compared byte-for-byte with
   the committed ones — a PR that edits `src/` without rebuilding fails.
-- **PHPStan:** level 6, `[OK] No errors` with an 8-entry baseline
-  (`phpstan-baseline.neon`, all literal-type-inference cosmetics). Baseline
-  entries may shrink, never grow, without review.
-- **CS:** PER-CS2.0 + strict types + alpha imports via
-  `.php-cs-fixer.dist.php` (dry-run in CI; run it locally before pushing).
+- **PHPStan:** level 6 over the **full** `src/` tree — the WordPress layer is
+  analysed against the project's own WP stubs (`bootstrapFiles`), no
+  exclusions. `phpstan-baseline.neon` is **empty by policy** (fix findings in
+  code, never baseline them) and `reportUnmatchedIgnoredErrors: true`.
+  The phar is version-pinned in CI (`PHPSTAN_VERSION`).
+- **CS:** PER-CS2.x + strict types + alpha imports via
+  `.php-cs-fixer.dist.php`; the fixer version is pinned in CI
+  (`PHP_CS_FIXER_VERSION`) and the dry-run is a **hard gate** — run
+  `php-cs-fixer fix` locally before pushing.
+- **Smoke:** `tests/smoke.php` (end-to-end public-API tour) runs as its own
+  job on PHP 8.3 and 8.5 (`composer run smoke` locally).
+- **Wiki links:** `tools/check-wiki-links.php` validates every internal link
+  and heading anchor of the wiki repository (cloned at check time).
 
 ## Static analysis & style locally
 
