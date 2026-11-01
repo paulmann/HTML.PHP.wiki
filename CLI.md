@@ -4,7 +4,7 @@ One binary for deploys, cron jobs and CI; the same commands inside WordPress
 through WP-CLI. Library resolution: `HTML_PHP_LIB` env → `vendor/autoload.php`
 → dev `autoload.php` → the edition-matching bundle.
 
-```
+```text
 htmlphp <command> [arguments] [--options]
 ```
 
@@ -19,7 +19,7 @@ same shape `Engine::create()` takes).
 
 ```console
 $ htmlphp version
-5.0.0 (8.3 edition) · PHP 8.3.35
+6.0.0 (8.3 edition) · PHP 8.3.35
 ```
 
 ### `config:dump`

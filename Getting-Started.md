@@ -109,7 +109,7 @@ Rendered with the data above:
 
 ## Typical project layout
 
-```
+```text
 project/
 ├── lib/php85/html.php        # the single-file edition (or vendor/ via Composer)
 ├── templates/
@@ -153,7 +153,7 @@ echo $engine->render('pages/article.html', [
 ## Verify your setup
 
 ```bash
-php bin/htmlphp version          # 5.0.0 (8.3 edition) · PHP 8.3.x
+php bin/htmlphp version          # 6.0.0 (8.3 edition) · PHP 8.3.x
 php bin/htmlphp lint templates/  # exit 0 = ship-able structure
 php bin/htmlphp render templates/pages/article.html --var=title=Hi
 php tools/bench.php 500          # throughput sanity check

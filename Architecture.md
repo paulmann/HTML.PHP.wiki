@@ -179,7 +179,7 @@ version guard.
 
 - Dependency-free runner (`tests/TestRunner.php`): groups, filters, per-test
   `$GLOBALS`/superglobal snapshot-restore, assertion origins.
-- 15 case files · **386 tests / 1286 assertions** · deterministic UTC +
+- 16 case files · **391 tests / 1331 assertions** · deterministic UTC +
   frozen clocks + in-test-built binary MO fixtures + 60-function WP stub set.
 - The suite is also the **architecture guard**: no-eval/no-globals token
   scan, strict-types check, engine-independence assertions, security

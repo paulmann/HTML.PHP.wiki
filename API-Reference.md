@@ -27,7 +27,7 @@ $engine = Engine::create($configArrayOrObject, fn(Container $c) => …);
 | `clearCache()` | `int` | purge cache + parse memo |
 | `stats()` | `?RenderStats` | last render's profile |
 | `config() container() renderer() locator() ssi() translator() filters() events() cache() logger() diagnostics() clock() linter() escaper()` | service | lazy singletons |
-| `version()` | `string` | `"5.0.0 (8.3 edition)"` |
+| `version()` | `string` | `"6.0.0 (8.3 edition)"` |
 
 ## Container & service ids
 
@@ -80,7 +80,7 @@ Dispatcher: `on(tag, cb, prio=10): Closure(unsubscribe)` · `dispatch` ·
 
 ## Contracts & implementations
 
-```
+```text
 Contracts\CacheInterface { get set has delete clear(): int }
   ├─ Cache\FileCache (sharded, atomic, probabilistic GC, dir hardening)
   ├─ Cache\ApcuCache · ArrayCache · NullCache · Psr16Adapter
@@ -102,7 +102,7 @@ Ssi\DirectiveInterface { name render(attrs, SsiContext) }
 
 ## Exceptions
 
-```
+```text
 HtmlPhpException  (readonly context map, withContext(), describe())
 ├─ ConfigException        ├─ ContainerException   ├─ IoException
 ├─ CacheException         ├─ RegexException       ├─ SsiException

@@ -45,7 +45,7 @@ $engine->renderString('@{page.title}');                // in templates
 **Discovery conventions** per configured path (first match per path wins;
 later paths **merge**, earlier entries take precedence — theme-over-plugin):
 
-```
+```text
 {path}/{domain}-{locale}.mo|.po|.json|.php
 {path}/{locale}.mo|.po|.json|.php
 {path}/{locale}/LC_MESSAGES/{domain}.mo|.po

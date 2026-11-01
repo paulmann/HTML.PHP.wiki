@@ -30,5 +30,6 @@
 **[🗺️ ROADMAP](ROADMAP)**
 [Migration 4.x → 5.0](Migration-4.x-to-5.0)
 [Migration 3.x → 4.0](Migration-3.x-to-4.0)
+[Licensing](Licensing)
 [Contributing](Contributing)
 [Repository ↗](https://github.com/paulmann/HTML.PHP)

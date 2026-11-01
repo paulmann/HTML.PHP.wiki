@@ -13,7 +13,7 @@ security model that makes them safe for untrusted template authors.
 ## Contents
 
 1. [Computing a percentage (the 30-second version)](#computing-a-percentage-the-30-second-version)
-2. [Inline expressions `%{= …}`](#inline-expressions-)
+2. [Inline expressions](#inline-expressions)
 3. [Nested variables: indexing](#nested-variables-indexing)
 4. [Nested variables: `get()` indirection](#nested-variables-get-indirection)
 5. [Math reference](#math-reference)
@@ -42,7 +42,7 @@ Division by zero is not an error: `done / 0` yields `0` (html4.pl
 semantics), so a zero total renders `0%` instead of a warning or a blank
 page.
 
-## Inline expressions `%{= …}`
+## Inline expressions
 
 Any substitution tag accepts an expression after an `=` prefix:
 

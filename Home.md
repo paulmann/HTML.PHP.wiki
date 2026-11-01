@@ -1,9 +1,9 @@
 # HTML.PHP 🧩⚡
 
-[![Version](https://img.shields.io/badge/version-5.0.0-blue.svg)](https://github.com/paulmann/HTML.PHP/releases)
+[![Version](https://img.shields.io/badge/version-6.0.0-blue.svg)](https://github.com/paulmann/HTML.PHP/releases)
 [![PHP](https://img.shields.io/badge/php-8.3%20%7C%208.5-777bb3.svg)](https://www.php.net/supported-versions.php)
 [![Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen.svg)](https://github.com/paulmann/HTML.PHP)
-[![Tests](https://img.shields.io/badge/tests-386%20passing-success.svg)](https://github.com/paulmann/HTML.PHP/actions)
+[![Tests](https://img.shields.io/badge/tests-391%20passing-success.svg)](https://github.com/paulmann/HTML.PHP/actions)
 [![PHPStan](https://img.shields.io/badge/PHPStan-level%206%20%C2%B7%20full%20src-success.svg)](https://phpstan.org/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/paulmann/HTML.PHP/blob/main/LICENSE)
 
@@ -40,7 +40,7 @@ anywhere in the core** — enforced by a token-level test in CI.
 | 🔒 **Security** | auto-escape ON, path containment + extension deny-lists, `#exec` deny-by-default, whitelisted expressions (no `eval`), `syntax.expressions` kill switch, dynamic keys that can never reach object properties, resource budgets on every recursion *and* on memos/iterators |
 | 🔌 **WordPress** *(optional)* | bridge + plugin, shortcodes, theme template loader, object-cache/transient backend, rotating logs, admin screen, `wp htmlphp` CLI, maintenance toolkit ×12 |
 | 🛠️ **Operations** | template **linter** (25 codes, CI exit codes, JSON), render cache (file/APCu/array/null/WP/PSR-16), `RenderStats` profiling, diagnostics collector, PSR-3-shaped logging, events |
-| 📦 **Distribution** | single-file bundles `php83/html.php` & `php85/html.php` (no Composer needed) **and** PSR-4 source; PHPStan-clean; 386-test matrix across PHP 8.3/8.4/8.5 (with and without ext-intl) |
+| 📦 **Distribution** | single-file bundles `php83/html.php` & `php85/html.php` (no Composer needed) **and** PSR-4 source; PHPStan-clean; 391-test matrix across PHP 8.3/8.4/8.5 (with and without ext-intl) |
 
 ## Two editions
 
@@ -56,7 +56,7 @@ source tree by [`tools/build.php`](https://github.com/paulmann/HTML.PHP/blob/mai
 
 | | |
 |---|---|
-| Tests / assertions | **386 / 1286** — CI matrix: PHP 8.3·8.4·8.5 × src·php83·php85 × intl on/off (14 jobs) |
+| Tests / assertions | **391 / 1331** — CI matrix: PHP 8.3·8.4·8.5 × src·php83·php85 × intl on/off (14 jobs) |
 | Static analysis | PHPStan level 6, `[OK] No errors` — `phpstan-baseline.neon` is **empty by policy** (findings are fixed in code, never ignored) |
 | Throughput (bench, PHP 8.3) | ~1 400 full renders/s (50-row loop + SSI + i18n) · 69 k simple renders/s · 626 k `t()`/s |
 | Runtime dependencies | **none** (mbstring/intl/apcu enhance when present) |

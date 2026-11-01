@@ -37,7 +37,7 @@ No Composer needed for the core workflow; `vendor/` is dev-tooling only.
 
 ## Repository layout
 
-```
+```text
 src/            PSR-4 source (PHP 8.3 floor)     ← change things here
 src-8.5/        whole-file 8.5 overlays          ← mirror behaviour-critical edits
 php83/ php85/   built bundles                    ← never edit by hand (CI drift gate)

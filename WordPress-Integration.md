@@ -139,7 +139,7 @@ HtmlPhp\WordPress\Mailer::send(
 
 ## WP-CLI
 
-```
+```text
 wp htmlphp info [--json]
 wp htmlphp render <template> [--var=k:v]…
 wp htmlphp lint [<path>]                 # exit 1 on errors → deploy gate

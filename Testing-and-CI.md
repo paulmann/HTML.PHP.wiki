@@ -1,6 +1,6 @@
 # Testing & CI
 
-The suite is the contract: **386 tests / 1286 assertions** run against every
+The suite is the contract: **391 tests / 1331 assertions** run against every
 combination of PHP version and artifact, and several tests *are* the
 architecture documentation (no-eval/no-globals scan, engine independence,
 security containment).
@@ -22,7 +22,7 @@ bash tools/run-matrix.sh                      # whole matrix: 14 combos, both in
 
 Exit codes: `0` green · `1` failures · `2` harness error. Two tests skip in
 bundle mode (the per-file architecture scans) — everything else is
-artifact-independent.
+artifact-independent. On Windows two more skip (the symlink containment cases).
 
 ### The matrix
 
@@ -33,13 +33,13 @@ locally) — 14 CI jobs. The suite is extension-independent by design
 
 | | src | php83 bundle | php85 bundle |
 |---|---|---|---|
-| PHP 8.3 | ✅ 386 | ✅ 384 (+2 skip) | — (parse error by design) |
-| PHP 8.4 | ✅ 386 | ✅ 384 (+2 skip) | — |
-| PHP 8.5 | ✅ 386 | ✅ 384 (+2 skip) | ✅ 384 (+2 skip) |
+| PHP 8.3 | ✅ 391 | ✅ 389 (+2 skip) | — (parse error by design) |
+| PHP 8.4 | ✅ 391 | ✅ 389 (+2 skip) | — |
+| PHP 8.5 | ✅ 391 | ✅ 389 (+2 skip) | ✅ 389 (+2 skip) |
 
 Identical numbers with intl on and off.
 
-### What's covered (15 case files)
+### What's covered (16 case files)
 
 `01` config/container/scope/request · `02` support/io/pathguard ·
 `03` escaper/cleaner · `04` cache/log/events · `05` SSI core ·
@@ -50,7 +50,7 @@ against a 60-function WP stub set) · `13` security (containment, budgets,
 **token-level no-eval/no-globals scan**, strict-types scan) · `14` CLI ·
 `15` **v5 expressions & math** (inline `%{= …}`, index/`get()` containment,
 INF/NAN guards, AST-memo bound, infinite-generator budgets, linter codes)
-(subprocess exit codes).
+(subprocess exit codes) · `16` **release contract** (licence and version agreement across LICENSE, the three manifests, the six READMEs and the WordPress plugin).
 
 Determinism: UTC pinned, `FrozenClock` injection, fixture tree under
 `tests/tmp/` (auto-cleaned), per-test `$GLOBALS`/superglobal

@@ -1,7 +1,7 @@
 # 🗺️ ROADMAP
 
 > [!NOTE]
-> Living document — last reviewed **2026-10-12** against v5.0.0.
+> Living document — last reviewed **2026-11-01** against v6.0.0.
 > Priorities follow the project's constitution: *zero dependencies, templates
 > are data, explicit state, two editions, boring operations.* Anything that
 > breaks one of those needs an RFC, not a PR.
