@@ -7,6 +7,10 @@
 [![PHPStan](https://img.shields.io/badge/PHPStan-level%206%20%C2%B7%20full%20src-success.svg)](https://phpstan.org/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/paulmann/HTML.PHP/blob/main/LICENSE)
 
+<img src="https://github.com/paulmann/HTML.PHP/raw/main/assets/social-preview.png"
+     alt="HTML.PHP — a single-file PHP 8.3+/8.5 template engine: templates, Apache SSI and gettext i18n, escape-first, zero dependencies"
+     width="100%">
+
 > The production template engine for PHP that fits on a single file: **template
 > processing + full Apache SSI + gettext i18n + WordPress maintenance toolkit** —
 > with zero dependencies, zero globals and escaping on by default.
