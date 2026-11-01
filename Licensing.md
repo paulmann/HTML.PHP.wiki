@@ -1,9 +1,11 @@
 # Licensing
 
-> **MIT since 6.0.0.** Before that the repository contradicted itself: `LICENSE`, the
-> root `composer.json` and the six READMEs said PolyForm Noncommercial 1.0.0, while the
-> WordPress plugin header, the two edition manifests and this wiki already said MIT.
-> Version 6.0.0 gives the question one answer, and CI keeps it that way.
+> **MIT — and now stated once.** Every released version has been MIT, 5.0.0 included.
+> Before 6.0.0 the repository contradicted itself: `LICENSE`, the root `composer.json`
+> and the six READMEs had been switched to PolyForm Noncommercial 1.0.0, while the
+> WordPress plugin header, the two edition manifests and this wiki still said MIT. That
+> switch came after the `v5.0.0` tag and never shipped in a release; 6.0.0 gives the
+> question one answer, and CI keeps it.
 
 ## What MIT allows
 
@@ -55,14 +57,16 @@ says what it is, because the manifest and the version are checked against each o
 - the version in `src/Version.php`, `src-8.5/Version.php`, the edition manifests, the six
   READMEs, the plugin header or `wordpress/html-php/readme.txt` drifts apart.
 
-That test exists because the split described at the top of this page shipped in five
-releases without anything failing.
+That test exists because the split described at the top of this page lived in the
+unreleased tree without anything failing — the licence of a library is exactly the kind of
+fact nobody re-reads until it matters.
 
-## Upgrading from a PolyForm version
+## If you saw the PolyForm wording
 
-Nothing in the code changes: 6.0.0 is 5.0.0 with a different licence, so the upgrade is
-`composer update` (or a new bundle download) and nothing else. If you evaluated HTML.PHP
-before and stopped because of the noncommercial terms, the answer is now MIT —
+No released version carried those terms, so there is nothing to migrate: 6.0.0 is 5.0.0
+with the licence stated in every manifest — `composer update` (or a new bundle download)
+and nothing else. If you read the repository in that window and stopped because of the
+noncommercial wording, the answer is MIT and always was in releases —
 [Getting Started](Getting-Started) is the shortest path to a rendered page.
 
 ## Related
